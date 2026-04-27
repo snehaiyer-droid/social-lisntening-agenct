@@ -1,0 +1,30 @@
+{
+  "name": "social-listening-agent",
+  "version": "1.0.0",
+  "description": "Instagram social listening agent for brand accounts",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && pm2 start dist/index.js --name social-listening-agent",
+    "stop": "pm2 stop social-listening-agent",
+    "status": "pm2 status social-listening-agent",
+    "logs": "pm2 logs social-listening-agent",
+    "run-now": "npm run build && node dist/index.js --run-now",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.0",
+    "axios": "^1.6.0",
+    "dotenv": "^16.4.0",
+    "node-cron": "^3.0.3",
+    "resend": "^3.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/node-cron": "^3.0.11",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.3.0"
+  }
+}
